@@ -1,0 +1,31 @@
+name: Build MEGA65 APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ principal ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Instalar MAUI
+        run: dotnet workload install maui-android
+
+      - name: Criar APK
+        run: dotnet publish MEGA65.csproj -f net9.0-android -c Release -p:AndroidPackageFormat=apk
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MEGA65-APK
+          path: bin/Release/net9.0-android/publish/*.apk

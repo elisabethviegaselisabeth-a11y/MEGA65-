@@ -3,7 +3,7 @@ name: Build MEGA65 APK
 on:
   workflow_dispatch:
   push:
-    branches: [ principal ]
+    branches: [ Main ]
 
 jobs:
   build:
